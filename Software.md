@@ -45,7 +45,44 @@ With every new installation of an operating system I suggest running a system up
 
 The first is by clicking on the blue download icon in the upper right corner.
 
+You will need to type in the password you created earlier.
+
+It will take a few minutes to update depending on your network connection and the speed of your SD Card
+
+
+
 The second is through the terminal
+
+
+
+After updating go to terminal (Control+Option+T / Control+Alt+T)
+
+and copy paste the following.
+
+```
+git clone https://github.com/Boaztheostrich/PIBZ.git
+```
+
+go to the file explorer and find the PIBZ folder
+
+Find the README.md
+
+Then go to the software wiki, from there you can just copy paste the rest of the commands
+
+
+I suggest docking one window to the right and one to the left this can be donw with control option left or right arrow key
+
+
+
+
+
+
+
+you can't do Control or command V right click and push paste
+
+
+
+
 
 
 # Driver Install
@@ -68,6 +105,10 @@ sudo ./MPI4008-show
 ```
 
 ## Your System Won't Boot Until You Modify config.txt
+Unplug power from your Pi
+
+Than remove the SD Card from your device
+
 Reinsert SD Card into your computer than use Textedit (or Notepad) to replace the text inside config.txt with the following
 ```
 # For more options and information see
