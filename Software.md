@@ -36,7 +36,7 @@ You will get one final warning shown below:
 
 Telling you that all data on the SD Card will be removed, if you have anything you want to save do it now.
 
-This process will take some time.
+Once pressed the writing process will take some time.
 
 
 # First Boot
