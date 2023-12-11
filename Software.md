@@ -17,7 +17,7 @@ Depending what drives you have installed you may have multiple options
 
 **Be Careful in choosing the Micro SD Card**
 
-In my case this is labeled as Generic Mass-Storage Media - 31.9 GB but it will vary
+In my case this is labeled as Generic Mass-Storage Media - 31.9 GB but it will vary based on your exact card
 
 ![image](https://github.com/Boaztheostrich/PIBZ/assets/81034456/d2d0b5f2-a986-4a23-ac5d-f29112426dcf)
 
