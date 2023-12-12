@@ -217,6 +217,18 @@ sudo apt-get install -y xinput-calibrator
 Looking under Configuration???? You should have an option for touch calibration, run that.
 
 You now need to select and than right click on the text than click copy
+
+
+example
+```
+Section "InputClass"
+  Identifier "calibration"
+  MatchProduct "ADS7846 Touchscreen"
+  Option "Calibration" "4005 95 183 3924"
+  Option "SwapAxes" "1"
+  Driver "evdev"
+EndSection
+```
 ```
 Sudo nano /usr/share/X11/xorg.conf.d/99-calibration.conf
 ```
