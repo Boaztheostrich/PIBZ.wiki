@@ -1,3 +1,6 @@
+
+
+
 # Raspbian Install
 Install Raspberry Pi Imager From the [Raspberry Pi Website](https://www.raspberrypi.com/software/)
 
@@ -5,11 +8,18 @@ Once installed you should see a screen like this:
 
 ![image](https://github.com/Boaztheostrich/PIBZ/assets/81034456/bf5cd235-e173-4bcc-b826-0be6e7faaf76)
 
-Click "Choose OS" than select Raspberry Pi OS (64 bit)
+Click "Choose OS" than select the **Bullseye Flavor** of Raspberry Pi OS (64 bit)
 
-![image](https://github.com/Boaztheostrich/PIBZ/assets/81034456/2b232262-4603-42bd-aeb1-26f53a80afd6)
+(The latest Raspberry Pi OS at time of writing is Bookworm, **which does not work with this touchscreen in my testing**)
 
+There are multiple options for Bullseye, I used full in my testing.
+
+![image](https://github.com/Boaztheostrich/PIBZ/assets/81034456/4b2ff0f8-9817-4237-a766-e295393c5057)
 (The top option in the photo, the exact name may be different depending when you read this)
+
+(Note you may have to scroll down and push "Raspberry Pi OS (Legacy)" to see all of the options)
+![image](https://github.com/Boaztheostrich/PIBZ/assets/81034456/510d51e3-5a68-467b-9224-0c01b25f8a62)
+
 
 Next click "Choose Storage" 
 
@@ -34,26 +44,37 @@ You will get one final warning shown below:
 
 ![image](https://github.com/Boaztheostrich/PIBZ/assets/81034456/b0c8520b-533f-45d9-a9ec-3da24236439a)
 
-Telling you that all data on the SD Card will be removed, if you have anything you want to save do it now.
+Telling you that all data on the SD Card will be removed, if you have anything you want to save **do it now.**
 
 Once pressed the writing process will take some time.
 
 
 # First Boot
 
+### Update (optional but recommended)
+
 With every new installation of an operating system I suggest running a system update, this can be done two different ways in the latest Raspbian OS operating systems.
 
-The first is by clicking on the blue download icon in the upper right corner.
+1. Clicking on the blue download icon in the upper right corner.
+(if you don't see the blue download icon you may be up to date already)
 
-You will need to type in the password you created earlier.
+	You will need to type in the password you created earlier.
 
-It will take a few minutes to update depending on your network connection and the speed of your SD Card
+	It will take a few minutes to update depending on your network connection and the speed of your SD Card
 
+2. Through the terminal
+Either click the terminal icon or go to terminal using (Control+Option+T / Control+Alt+T)
+type in:
+	```	
+	sudo apt update
+	```
+	Press enter
+	```
+	sudo apt upgrade
+	```
+	Press enter
 
-
-The second is through the terminal
-
-
+## PIBZ Script
 
 After updating go to terminal (Control+Option+T / Control+Alt+T)
 
@@ -63,22 +84,26 @@ and copy paste the following.
 git clone https://github.com/Boaztheostrich/PIBZ.git
 ```
 
+From here you can either continue to type in the commands as you have been doing or you can copy paste them in.
+
+If you are comfortable typing in terminal commands skip down to **Driver Install**
+
+If you would rather copy paste the commands:
+
 go to the file explorer and find the PIBZ folder
 
 Find the README.md
 
-Then go to the software wiki, from there you can just copy paste the rest of the commands
+Right click the README.md file and open it in text editor
+
+There will be a link to https://github.com/Boaztheostrich/PIBZ/wiki/Software
+
+Using the browser navigate to this url, you will now be able copy paste the commands.
 
 
-I suggest docking one window to the right and one to the left this can be donw with control option left or right arrow key
+I suggest docking one window to the right and one to the left this can be done with control + option + left or right arrow key on mac (control + alt + arrow key on windows)
 
-
-
-
-
-
-
-you can't do Control or command V right click and push paste
+**Note** you can't do Control or Command V into the terminal right click and push paste
 
 
 
@@ -87,7 +112,7 @@ you can't do Control or command V right click and push paste
 
 # Driver Install
 
-Copy paste into terminal (Control+Option+T / Control+Alt+T) line by line
+Copy paste into terminal (Control+Option+T / Control+Alt+T) line by line, **pressing enter after each line**
 ```
 sudo rm -rf LCD-show
 ```
@@ -104,139 +129,122 @@ cd LCD-show/
 sudo ./MPI4008-show
 ```
 
-## Your System Won't Boot Until You Modify config.txt
-Unplug power from your Pi
 
-Than remove the SD Card from your device
+Your system will now reboot at which point the touch screen will work! But everything will be upside down depending on how you want the display.
 
-Reinsert SD Card into your computer than use Textedit (or Notepad) to replace the text inside config.txt with the following
+If you would like the display rotated 180 degrees (flipped on the vertical axis) run the below commands in terminal:
+
 ```
-# For more options and information see
-# http://rpf.io/configtxt
-# Some settings may impact device functionality. See link above for details
-
-# uncomment if you get no picture on HDMI for a default "safe" mode
-#hdmi_safe=1
-
-# uncomment the following to adjust overscan. Use positive numbers if console
-# goes off screen, and negative if there is too much border
-#overscan_left=16
-#overscan_right=16
-#overscan_top=16
-#overscan_bottom=16
-
-# uncomment to force a console size. By default it will be display's size minus
-# overscan.
-#framebuffer_width=1280
-#framebuffer_height=720
-
-# uncomment if hdmi display is not detected and composite is being output
-hdmi_force_hotplug=1
-
-# uncomment to force a specific HDMI mode (this will force VGA)
-#hdmi_group=2
-#hdmi_mode=51
-
-# uncomment to force a HDMI mode rather than DVI. This can make audio work in
-# DMT (computer monitor) modes
-#hdmi_drive=2
-
-# uncomment to increase signal to HDMI, if you have interference, blanking, or
-# no display
-#config_hdmi_boost=4
-
-# uncomment for composite PAL
-#sdtv_mode=2
-
-#uncomment to overclock the arm. 700 MHz is the default.
-#arm_freq=800
-
-# Uncomment some or all of these to enable the optional hardware interfaces
-#dtparam=i2c_arm=on
-#dtparam=i2s=on
-#dtparam=spi=on
-
-# Uncomment this to enable infrared communication.
-#dtoverlay=gpio-ir,gpio_pin=17
-#dtoverlay=gpio-ir-tx,gpio_pin=18
-
-# Additional overlays and parameters are documented /boot/overlays/README
-
-# Enable audio (loads snd_bcm2835)
-dtparam=audio=on
-
-# Automatically load overlays for detected cameras
-camera_auto_detect=1
-
-# Automatically load overlays for detected DSI displays
-display_auto_detect=1
-
-# Enable DRM VC4 V3D driver
-dtoverlay=vc4-kms-v3d, cma-320
-max_framebuffers=2
-
-# Run in 64-bit mode
-arm_64bit=1
-
-# Disable compensation for displays with overscan
-disable_overscan=1
-
-[cm4]
-# Enable host mode on the 2711 built-in XHCI USB controller.
-# This line should be removed if the legacy DWC2 controller is required
-# (e.g. for USB device mode) or if USB support is not required.
-otg_mode=1
-
-[all]
-
-[pi4]
-# Run as fast as firmware / board allows
-arm_boost=1
-
-[all]
-hdmi_force_hotplug=1
-hdmi_force_edid_audio=1
-dtparam=i2c_arm=on
-dtparam=spi=on
-enable_uart=1
-display_rotate=3
-max_usb_current=1
-config_hdmi_boost=7
-hdmi_group=2
-hdmi_mode=51
-hdmi_mode=51
-hdmi_drive=2
-hdmi_cvt 480 800 60 6 0 0 0
-dtoverlay=ads7846,cs=1,penirq=25,penirq_pull=2,speed=50000,keep_vref_on=0,swapxy=0,pmax=255,xohms=150,xmin=200,xmax=3900,ymin=200,ymax=3900
-```
-On Reboot open terminal (Control+Option+T / Control+Alt+T) and paste the following
-```
-sudo apt-get install -y xinput-calibrator
-```
-
-Looking under Configuration???? You should have an option for touch calibration, run that.
-
-You now need to select and than right click on the text than click copy
-
-
-example
-```
-Section "InputClass"
-  Identifier "calibration"
-  MatchProduct "ADS7846 Touchscreen"
-  Option "Calibration" "4005 95 183 3924"
-  Option "SwapAxes" "1"
-  Driver "evdev"
-EndSection
+cd LCD-show/
 ```
 ```
-Sudo nano /usr/share/X11/xorg.conf.d/99-calibration.conf
+sudo ./MPI4008-show 180
 ```
-Right click than click paste
 
-Control + X, Yes, Enter
+After this reboot your display should be properly rotated (depending on your preferences) and touch should work!
 
-You should now have a functional touchscreen.
+## Touch Calibration (if needed)
+In my experience the default calibration is pretty good, but if you find it to be off in your install you can resolve this by installing a calibration tool.
+
+Open the terminal (Control+Option+T / Control+Alt+T)
+
+and paste in the following line:
+
+```
+sudo apt-get install xinput-calibrator
+```
+
+This will add a new menu option under Preferences called "Calibrate Touchscreen"
+
+![image](https://github.com/Boaztheostrich/PIBZ/assets/81034456/58f8a50f-659a-4415-8164-f7d1636071d6)
+
+Running this will present you with a calibration where you are asked to touch the crosses with a stylus.
+
+Following calibration you are a given some text to copy to /ect/X11/xorg.conf.d/99-calibration.conf
+
+This can be done by opening a new terminal window and pasting in the following line:
+
+```
+sudo nano /ect/X11/xorg.conf.d/99-calibration.conf
+```
+
+Then in the "sh" window use the mouse or keyboard to select the calibration text then right click and push copy to copy the text.
+
+In the second terminal window you need to first delete the previous calibration using the backspace key, then right click and push paste.
+
+To save these changes press control+x, then Y, then Enter
+
+I would recommend pasting the following to reboot after:
+
+```
+Sudo Reboot
+```
+
+# Config Changes
+If you run the camera code without changing the Pi's default configuration it will display a memory error, we can resolve this by changing the Pi's configuration by editing the config.txt.
+
+1. Open a terminal window (Control+Option+T / Control+Alt+T)
+2. Paste the following line and press enter
+	```
+	cd /boot
+	```
+3. Next past this line and press enter
+	```
+	sudo nano config.txt
+	```
+4. You will be greated by a large text document which can be overwhelming at first the value we are looking to change is the following:
+	```
+	# Enable DRM VC4 V3D driver
+	#dtoverlay=vc4-kms-v3d
+	max_framebuffers=2
+	```
+5. Change the above text to:
+	```
+	# Enable DRM VC4 V3D driver
+	dtoverlay=vc4-kms-v3d, cma-320
+	max_framebuffers=2
+	```
+	To clarify you are removing the # before dtoverlay and adding the ", cma-320" line
+6. To save these changes press control+x, then Y, then Enter
+7. Run the following line to apply your changes
+	```
+	sudo reboot
+	```
+8. You will now have a functional camera but the display will be rotated, this can be solved by left clicking on the Raspberry Pi in the top left corner and clicking "Screen Configuration"
+
+![image](https://github.com/Boaztheostrich/PIBZ/assets/81034456/aff57961-c245-49c0-aec7-2a815c266c2a)
+
+9. Once open right click on the screen, mouse over, orientation, and left click right
+
+![image](https://github.com/Boaztheostrich/PIBZ/assets/81034456/0d54b6ed-a0fa-40cd-8950-738992992ae6)
+
+Next press apply, and then ok.
+
+Test the touchscreen, and if it is functional you are ready to proceed with the camera code!
 
 # Camera Code
 
+Click on the Raspberry Pi in the top left corner, and then mouse over "Programming" and then "Thonny"
+
+Once in Thonny click the Load button
+
+Navigate to PIBZ
+
+Then click on "button_V3.py"
+
+Now press run and you should see a preview window
+
+Pressing the shutter button should add a photo to a new folder created under you desktop directory named "images"
+
+That file will be titled "pibz_65" with 65 representing the number of photo it is. (we can change that to zero if you care about that value being accurate)
+
+To do this first delete that first photo by right clicking on it and moving it to trash
+
+then go back to the PIBZ folder in your file explorer and right click on the "picture_count.txt" file
+
+Open it with the text editor, and change the value to 0, then save the file and rerun the "button_V3.py" file in Thonny
+
+**Congratulations, you are now a proud owner of a PIBZ**
+
+---
+If you have any trouble feel free to reach out by creating an issue, or leaving a comment on YouTube, I would love to see your builds tag me @boaztheostrich on insta if you want to share!
