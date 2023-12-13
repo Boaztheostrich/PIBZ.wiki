@@ -1,3 +1,3 @@
-The Hardware is ok
+Software guide [here](https://github.com/Boaztheostrich/PIBZ/wiki/Software)
 
-Software guide here
+Hardware guide and printing guide will be added at a later date depending on interest
